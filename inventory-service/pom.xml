@@ -13,7 +13,7 @@
 		<relativePath/>
 	</parent>
 
-	<groupId>halima.idouaksim</groupId>
+	<groupId>io.github.abdoheddaya</groupId>
 	<artifactId>inventory-service</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 

@@ -8,12 +8,12 @@
         <version>4.2.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>halima.idouaksim</groupId>
+    <groupId>io.github.abdoheddaya</groupId>
     <artifactId>order-management-ms</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>order-management-ms</name>
     <description>order-management-ms</description>
-    <url/>
+    <url>https://github.com/abdoheddaya/order-management-ms</url>
     <licenses>
         <license/>
     </licenses>
@@ -21,10 +21,9 @@
         <developer/>
     </developers>
     <scm>
-        <connection/>
-        <developerConnection/>
-        <tag/>
-        <url/>
+        <connection>scm:git:https://github.com/abdoheddaya/order-management-ms.git</connection>
+        <developerConnection>scm:git:git@github.com:abdoheddaya/order-management-ms.git</developerConnection>
+        <url>https://github.com/abdoheddaya/order-management-ms</url>
     </scm>
     <properties>
         <java.version>17</java.version>

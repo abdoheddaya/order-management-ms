@@ -1,0 +1,62 @@
+# order-management-ms
+
+Gestion de commandes en microservices avec CQRS, Axon, Eureka et MySQL.
+
+Dépôt : [abdoheddaya/order-management-ms](https://github.com/abdoheddaya/order-management-ms).
+
+Cette version adapte un projet existant avec autorisation. L'historique Git conserve les contributions d'origine ; les nouveaux commits ne revendiquent que leurs propres modifications.
+
+## Prérequis et exécution
+
+- JDK 21 recommandé ; les versions Java déclarées dans chaque pom.xml restent inchangées.
+- Maven Wrapper fourni dans chaque service (pas besoin de Maven global).
+- Docker Compose pour les dépendances lorsque le dépôt fournit un fichier compose.
+
+Démarrer les services de compose.yml avec `docker compose up -d`, puis Eureka et les services métier. Java 21 est nécessaire pour les services métier.
+
+Exécuter chaque service dans un terminal distinct, depuis son propre dossier :
+
+```sh
+# discovery-service
+cd discovery-service
+# Windows : .\mvnw.cmd test
+./mvnw test
+./mvnw spring-boot:run
+# Après arrêt du service, revenir à la racine avant de choisir un autre service.
+
+# customer-service
+cd customer-service
+# Windows : .\mvnw.cmd test
+./mvnw test
+./mvnw spring-boot:run
+# Après arrêt du service, revenir à la racine avant de choisir un autre service.
+
+# inventory-service
+cd inventory-service
+# Windows : .\mvnw.cmd test
+./mvnw test
+./mvnw spring-boot:run
+# Après arrêt du service, revenir à la racine avant de choisir un autre service.
+
+# Order-Service
+cd Order-Service
+# Windows : .\mvnw.cmd test
+./mvnw test
+./mvnw spring-boot:run
+# Après arrêt du service, revenir à la racine avant de choisir un autre service.
+
+# common-api
+cd common-api
+# Windows : .\mvnw.cmd test
+./mvnw test
+./mvnw spring-boot:run
+# Après arrêt du service, revenir à la racine avant de choisir un autre service.
+```
+
+## Droits et limites
+
+Aucune licence de projet n'est fournie dans le dépôt source inspecté. Cette adaptation est publiée sur la base de l'autorisation de reprise, modification et publication déclarée par le responsable de ce dépôt. Elle n'ajoute aucune licence ni autorisation générale de réutilisation. Les avis de tiers restent applicables.
+
+Les captures historiques ont été retirées de cette version pour ne pas republier de données personnelles ni de secrets de démonstration. Elles restent présentes dans l'historique conservé ; tout identifiant réel qui y aurait figuré doit être révoqué ou renouvelé.
+
+Les identifiants et mots de passe de démonstration ne conviennent pas à la production. Le changement des espaces de noms Java peut rendre incompatibles d'anciens événements Axon sérialisés : utiliser un environnement de démonstration neuf ou prévoir une migration explicite, sans effacer les données existantes.
