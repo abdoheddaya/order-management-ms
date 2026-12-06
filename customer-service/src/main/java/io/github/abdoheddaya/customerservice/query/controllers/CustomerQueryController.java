@@ -26,8 +26,8 @@ public class CustomerQueryController {
 
         return queryGateway.query(
                 new GetAllCustomersQuery(),
-                ResponseTypes.multipleInstancesOf(Customer.class)
-        );
+                ResponseTypes.instanceOf(CustomersResponse.class)
+        ).thenApply(CustomersResponse::items);
     }
 
     @GetMapping("/{id}")

@@ -17,9 +17,9 @@ public class OrderQueryHandler {
     private final OrderRepository orderRepository;
 
     @QueryHandler
-    public List<Order> handle(GetAllOrdersQuery query) {
+    public OrdersResponse handle(GetAllOrdersQuery query) {
 
-        return orderRepository.findAll();
+        return new OrdersResponse(orderRepository.findAll());
     }
 
     @QueryHandler
@@ -30,12 +30,12 @@ public class OrderQueryHandler {
     }
 
     @QueryHandler
-    public List<Order> handle(
+    public OrdersResponse handle(
             GetOrdersByCustomerQuery query
     ) {
 
-        return orderRepository.findByCustomerId(
+        return new OrdersResponse(orderRepository.findByCustomerId(
                 query.customerId()
-        );
+        ));
     }
 }

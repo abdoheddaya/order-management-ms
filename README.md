@@ -53,6 +53,21 @@ cd common-api
 # Après arrêt du service, revenir à la racine avant de choisir un autre service.
 ```
 
+## Tests automatisés sans infrastructure
+
+Dans chaque service, lancer `.\mvnw.cmd test` sous Windows ou `./mvnw test`
+sous Linux/macOS. Les tests des trois services métier activent le profil `test` :
+H2 en mémoire, découverte et connexion Axon Server désactivées. Cela ne modifie
+pas la configuration de développement MySQL/Axon. Les fichiers de configuration
+de l'inventaire et des commandes sont désormais encodés en UTF-8.
+
+Les tests avec H2 ne remplacent pas les vérifications d'intégration avec MySQL,
+Eureka et Axon Server.
+
+Les réponses de listes internes aux requêtes Axon utilisent des enveloppes typées
+afin de conserver le type de leurs éléments après sérialisation JSON. Les API HTTP
+continuent de retourner les mêmes tableaux JSON.
+
 ## Droits et limites
 
 Aucune licence de projet n'est fournie dans le dépôt source inspecté. Cette adaptation est publiée sur la base de l'autorisation de reprise, modification et publication déclarée par le responsable de ce dépôt. Elle n'ajoute aucune licence ni autorisation générale de réutilisation. Les avis de tiers restent applicables.

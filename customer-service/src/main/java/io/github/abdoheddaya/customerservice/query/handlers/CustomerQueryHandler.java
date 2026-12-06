@@ -18,9 +18,9 @@ public class CustomerQueryHandler {
     private final CustomerRepository customerRepository;
 
     @QueryHandler
-    public List<Customer> handle(GetAllCustomersQuery query) {
+    public CustomersResponse handle(GetAllCustomersQuery query) {
 
-        return customerRepository.findAll();
+        return new CustomersResponse(customerRepository.findAll());
     }
 
     @QueryHandler

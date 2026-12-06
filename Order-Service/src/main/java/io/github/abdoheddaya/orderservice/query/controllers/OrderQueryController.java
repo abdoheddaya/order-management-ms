@@ -26,8 +26,8 @@ public class OrderQueryController {
 
         return queryGateway.query(
                 new GetAllOrdersQuery(),
-                ResponseTypes.multipleInstancesOf(Order.class)
-        );
+                ResponseTypes.instanceOf(OrdersResponse.class)
+        ).thenApply(OrdersResponse::items);
     }
 
     @GetMapping("/{id}")
@@ -55,7 +55,7 @@ public class OrderQueryController {
 
         return queryGateway.query(
                 new GetOrdersByCustomerQuery(customerId),
-                ResponseTypes.multipleInstancesOf(Order.class)
-        );
+                ResponseTypes.instanceOf(OrdersResponse.class)
+        ).thenApply(OrdersResponse::items);
     }
 }

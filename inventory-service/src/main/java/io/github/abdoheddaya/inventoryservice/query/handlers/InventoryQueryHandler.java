@@ -17,15 +17,15 @@ public class InventoryQueryHandler {
     private final ProductRepository productRepository;
 
     @QueryHandler
-    public List<Category> handle(GetAllCategoriesQuery query) {
+    public CategoriesResponse handle(GetAllCategoriesQuery query) {
 
-        return categoryRepository.findAll();
+        return new CategoriesResponse(categoryRepository.findAll());
     }
 
     @QueryHandler
-    public List<Product> handle(GetAllProductsQuery query) {
+    public ProductsResponse handle(GetAllProductsQuery query) {
 
-        return productRepository.findAll();
+        return new ProductsResponse(productRepository.findAll());
     }
 
     @QueryHandler

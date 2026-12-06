@@ -23,6 +23,12 @@
     </properties>
 
     <dependencies>
+        <!-- In-memory database for standalone automated tests only. -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
+        </dependency>
 
         <!-- Spring Web -->
         <dependency>

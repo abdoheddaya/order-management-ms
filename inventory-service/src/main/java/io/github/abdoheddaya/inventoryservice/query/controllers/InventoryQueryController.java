@@ -23,8 +23,8 @@ public class InventoryQueryController {
 
         return queryGateway.query(
                 new GetAllCategoriesQuery(),
-                ResponseTypes.multipleInstancesOf(Category.class)
-        );
+                ResponseTypes.instanceOf(CategoriesResponse.class)
+        ).thenApply(CategoriesResponse::items);
     }
 
     @GetMapping("/products/all")
@@ -32,8 +32,8 @@ public class InventoryQueryController {
 
         return queryGateway.query(
                 new GetAllProductsQuery(),
-                ResponseTypes.multipleInstancesOf(Product.class)
-        );
+                ResponseTypes.instanceOf(ProductsResponse.class)
+        ).thenApply(ProductsResponse::items);
     }
 
     @GetMapping("/products/{id}")
